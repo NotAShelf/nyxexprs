@@ -23,7 +23,6 @@
     "rofi-calc": "github:svenstaro/rofi-calc",
     "rofi-emoji": "github:Mange/rofi-emoji",
     "stash": "github:notashelf/stash",
-    "tack": "github:manic-systems/tack/f7cce4f7e53c9482661b158824522fefef2d7920",
     "tailray": "github:notashelf/tailray",
     "watt": "github:NotAShelf/watt",
     "wiremix": "github:tsowell/wiremix"
@@ -32,21 +31,21 @@
     "type": "github",
     "owner": "ai-robots-txt",
     "repo": "ai.robots.txt",
-    "rev": "da755f80525b7146e93ccdb4ffdd38ffd72b0685",
-    "narHash": "sha256-ZKYoXYkOf4qLwL8qSZx1HL/mEfBYTPU91hNWYkDzyu0=",
-    "lastModified": 1792205794,
-    "tag": "v2.1",
-    "version": "2.1"
+    "rev": "be22abebcf663f7080766ad814829396dd19c659",
+    "narHash": "sha256-5dt1rGwUJKFP2SHR7ENq8U71076J5TaAXtyeQOdHUWs=",
+    "lastModified": 1794839279,
+    "tag": "v2.2",
+    "version": "2.2"
   },
   "ani-cli": {
     "type": "github",
     "owner": "pystardust",
     "repo": "ani-cli",
-    "rev": "c99221dcecb35c66815a7a77e5ebebde16c8d06a",
-    "narHash": "sha256-lPQA3iO3F/9NS2IziQccsJ3aai6WMQy6YObdB3mDCZA=",
-    "lastModified": 1789153177,
-    "tag": "v5.1",
-    "version": "5.1"
+    "rev": "90238a891fbf96291b7dccf8f2fb2fa16638ddb0",
+    "narHash": "sha256-itJRdhZpB1iaisDnU6kCAwLvKiwGZH05+ik292HS4LU=",
+    "lastModified": 1795641040,
+    "tag": "v5.2",
+    "version": "5.2"
   },
   "cloneit": {
     "type": "github",
@@ -62,9 +61,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "eh",
-    "rev": "a8e12190ef72da4b62d298d2bb18006c47068513",
-    "narHash": "sha256-0o0PZX9zgwt9eUI/zB3+XXCgxKShV04Rz57eD1ZXTOk=",
-    "lastModified": 1792385407
+    "rev": "eacaf59c37a539b08ff438b29738276f5b11d8d0",
+    "narHash": "sha256-50LugmrpTHc49o3FUbqCvi0/VSt7a0bFsCVYRN0Cj8U=",
+    "lastModified": 1795182909
   },
   "flint": {
     "type": "github",
@@ -78,17 +77,17 @@
     "type": "git",
     "url": "https://codeberg.org/dnkl/foot",
     "ref": "refs/heads/master",
-    "rev": "152487e494993ad7fb5633a27c7d7ad0f8810ea5",
-    "narHash": "sha256-Ce3952fhRLHmn/7P2FNMpBbmlcAn44ZVBmSbgpavW/s=",
-    "lastModified": 1792926495
+    "rev": "9666f1ae41d897a7010664d1cd2993d088c32457",
+    "narHash": "sha256-bA/z9WLsjW7d3dLPeRVZPBJBF3XcGPccGk1vULTvIG0=",
+    "lastModified": 1796370621
   },
   "fuzzel": {
     "type": "git",
     "url": "https://codeberg.org/dnkl/fuzzel.git",
     "ref": "refs/heads/master",
-    "rev": "c8e6c4da18d44ac87b034a4544452dc33477d17c",
-    "narHash": "sha256-ssIE8/fL7kJdV7oVGwcO1RzrrIhaTSYajOT3vLZnkY8=",
-    "lastModified": 1793967559
+    "rev": "6b2a5bb1b05dc479e33a8afea47d5f03a07dbdc9",
+    "narHash": "sha256-nlOSWiXhz9i/oJ/8aOj0dNJzezMYE9nrVqXVRud7p+A=",
+    "lastModified": 1796382974
   },
   "gcolor": {
     "type": "github",
@@ -162,17 +161,17 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "ndg",
-    "rev": "a4962a77bb0ba0d8162a1bddef6bb7ddbded5ba6",
-    "narHash": "sha256-YkEHVh5jwPxyDatSGmrK1EHNZ6kyar/rAjZNsj+rUoA=",
-    "lastModified": 1793453478
+    "rev": "783528b1d20325345b8256a243ccc7484e41d1de",
+    "narHash": "sha256-lSMjgucmkgN0EWHIH8cI65N8Ky+LDxwNm2bxYIPXzKE=",
+    "lastModified": 1795888740
   },
   "nh": {
     "type": "github",
     "owner": "nix-community",
     "repo": "nh",
-    "rev": "d165bcc2d41a5c5c0aed4def351a9d770a3e1f69",
-    "narHash": "sha256-Hr/0O3CpOWGrvIkBMRko/TyXPjVB8Hsf7xhjbFHF6sc=",
-    "lastModified": 1794170686
+    "rev": "69abbc2cd44609b649fbf00d6c387f4f7fc56c94",
+    "narHash": "sha256-pcukQMZ+dkuwoH5hC7hcU6wPYeHFxd5tjyoZXUYR/WQ=",
+    "lastModified": 1795902528
   },
   "nil": {
     "type": "github",
@@ -186,9 +185,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
-    "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
-    "lastModified": 1794042290
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+    "lastModified": 1796087880
   },
   "rat": {
     "type": "github",
@@ -224,17 +223,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "stash",
-    "rev": "f62c93f225acb0611427fa240d98921437d18882",
-    "narHash": "sha256-az+utjR2K3kqG6UEolmP4Y+LpFhddN6WtEQYt9VazVY=",
-    "lastModified": 1792001554
-  },
-  "tack": {
-    "type": "github",
-    "owner": "manic-systems",
-    "repo": "tack",
-    "rev": "f7cce4f7e53c9482661b158824522fefef2d7920",
-    "narHash": "sha256-vOIIx/QU6xEjMZTMZM8GNNXS/p4Idvw8V09KT5zNwTI=",
-    "lastModified": 1792630541
+    "rev": "ecd13fe4fbcbc278b6ca16715d830cf0a46ba03c",
+    "narHash": "sha256-tIlXgcyxI2gLrLwvpHG+yfA2h3KSRPGlxEG98Nu7Gf4=",
+    "lastModified": 1794325052
   },
   "tailray": {
     "type": "github",
@@ -248,9 +239,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "watt",
-    "rev": "6d51861f2ebc2299c043f420205d5ab9a35f5a7d",
-    "narHash": "sha256-SEo4QPn+E2yaxXpkA6/JHc4zhJPNW44mJ8+jkzoGxPY=",
-    "lastModified": 1792827429
+    "rev": "5c662181d5e135e5993fe52fed6ae713d4016219",
+    "narHash": "sha256-JYshJnzEaSRzH8j0bsuf+MSIBrefrrOUERlLLsWJaNY=",
+    "lastModified": 1796570335
   },
   "wiremix": {
     "type": "github",

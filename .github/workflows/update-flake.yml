@@ -32,7 +32,7 @@ jobs:
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
 
       - name: Update tack pins
-        run: nix run .#tack -- update
+        run: nix run nixpkgs#tack -- update
         env:
           GITHUB_TOKEN: ${{ github.token }}
 

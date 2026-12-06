@@ -38,11 +38,15 @@ jobs:
           while read -r package; do
             [[ -n "$package" ]] || continue
             path="$(nix eval --raw ".#${package}.outPath")"
-            cached="$(nix path-info --json --json-format 1 --store https://nyx.cachix.org "$path" | jq --raw-output --arg path "$path" '.[$path] != null')"
-            if [[ "$cached" == false ]]; then
-              echo "Building $package"
-              packages="$(jq --arg package "$package" --compact-output '. + [$package]' <<< "$packages")"
-            fi
+            hash="${path#/nix/store/}"
+            status="$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "https://nyx.cachix.org/${hash%%-*}.narinfo")"
+            case "$status" in
+              200) continue ;;
+              404) ;;
+              *) echo "Cache lookup for $path failed (HTTP $status)" >&2; exit 1 ;;
+            esac
+            echo "Building $package"
+            packages="$(jq --arg package "$package" --compact-output '. + [$package]' <<< "$packages")"
           done <<< "$package_names"
 
           printf 'packages=%s\n' "$packages" >> "$GITHUB_OUTPUT"
