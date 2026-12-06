@@ -42,7 +42,6 @@
       # Borrowed diniamo/niqspkgs, with love <3
       # (and without useless pipe operators)
       fromInputs = [
-        # My packages
         "watt"
         "flint"
         "inquisitor"
@@ -56,10 +55,6 @@
         "stash"
         "eh"
         "microfetch"
-
-        # 3rd party packages
-        "wiremix"
-        "nil"
       ];
 
       mappedPkgs = listToAttrs (builtins.concatMap (input: let
@@ -71,11 +66,11 @@
         })
       fromInputs);
     in
-      base // mappedPkgs // {tack = pkgs.callPackage (inputs.tack + "/nix/package.nix") {};};
+      base // mappedPkgs;
   in {
     packages = forAllSystems ({pkgs, ...}: mkPackages pkgs);
 
-    overlays.default = _: mkPackages;
+    overlays.default = _: prev: mkPackages prev;
 
     # Formatter that traverses the entire tree and formats Nix files
     formatter = forAllSystems ({
@@ -104,7 +99,7 @@
       default = pkgs.mkShellNoCC {
         name = "nyxexprs";
         packages = [
-          self.packages.${system}.tack
+          pkgs.tack
 
           # Also put the default formatter in the devshell
           self.formatter.${system}
