@@ -31,11 +31,16 @@
     "type": "github",
     "owner": "ai-robots-txt",
     "repo": "ai.robots.txt",
-    "rev": "be22abebcf663f7080766ad814829396dd19c659",
-    "narHash": "sha256-5dt1rGwUJKFP2SHR7ENq8U71076J5TaAXtyeQOdHUWs=",
-    "lastModified": 1794839279,
-    "tag": "v2.2",
-    "version": "2.2"
+    "rev": "ae597b230d08f5e8a2f45a1e24a3c35354052972",
+    "narHash": "sha256-Yp8pIJtXpx48q9NPP4kodLnA+oIH5PeJrN+MycKsHzs=",
+    "lastModified": 1796589531,
+    "archive": {
+      "hash": "sha256-+laSUDfRqSxCpub3PU+37Kgq4IZ8o15Y1vJTGzBoP5M=",
+      "outHash": "sha256-9ze7tImKHMS0oW8d9I7pIdABqozVkhJVDXJO5CUZ0fk="
+    },
+    "public": true,
+    "tag": "v2.3",
+    "version": "2.3"
   },
   "ani-cli": {
     "type": "github",
