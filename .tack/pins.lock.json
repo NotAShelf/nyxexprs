@@ -190,9 +190,10 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-    "lastModified": 1796087880
+    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+    "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+    "lastModified": 1796541329,
+    "public": true
   },
   "rat": {
     "type": "github",
@@ -244,9 +245,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "watt",
-    "rev": "71934161c68ac5fbb7ff7bbab9aeb15daa8552ae",
-    "narHash": "sha256-vhag8NCvcHcyWuxtcDVzf6XLLa6Romgz5ODLypod2YM=",
-    "lastModified": 1796643623,
+    "rev": "89a4dc8eff7e42e627770c464a52c755380e62ee",
+    "narHash": "sha256-ZXLvBH0TMtq1118PkfeTXOC7snJiH61/oThQpa4FjMA=",
+    "lastModified": 1796809865,
     "public": true
   },
   "wiremix": {
