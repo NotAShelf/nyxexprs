@@ -174,9 +174,10 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nh",
-    "rev": "69abbc2cd44609b649fbf00d6c387f4f7fc56c94",
-    "narHash": "sha256-pcukQMZ+dkuwoH5hC7hcU6wPYeHFxd5tjyoZXUYR/WQ=",
-    "lastModified": 1795902528
+    "rev": "d53d1d990831fe4295958f5c2f97e52e1f2e0c04",
+    "narHash": "sha256-yc8mk/MqA8UVOC+Z2bR0wYY6ddIewYNtizP/WAq7WRA=",
+    "lastModified": 1796824273,
+    "public": true
   },
   "nil": {
     "type": "github",
@@ -245,9 +246,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "watt",
-    "rev": "89a4dc8eff7e42e627770c464a52c755380e62ee",
-    "narHash": "sha256-ZXLvBH0TMtq1118PkfeTXOC7snJiH61/oThQpa4FjMA=",
-    "lastModified": 1796809865,
+    "rev": "f1f6faf2545c65f9c7b17012c346ce83d3af5ee8",
+    "narHash": "sha256-7Sw5xgV7EDYgse0ZhibqHAA+wRXVn3Ms2nuTMPBm5zA=",
+    "lastModified": 1796901794,
     "public": true
   },
   "wiremix": {
