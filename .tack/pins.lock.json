@@ -140,9 +140,10 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "microfetch",
-    "rev": "b06c987bf6ea9606f203a6304cb4764eca56984a",
-    "narHash": "sha256-t3L3DmVj9F4pvamxo6pP4uqn34XwThNhu96RQO8afQg=",
-    "lastModified": 1794048914
+    "rev": "5fd58c40f62e0cd9ec24cd84dff6db10b1114b21",
+    "narHash": "sha256-5bHUghtctJxTStykvgTgSSMGmkVnz1trkifUkvbG/aI=",
+    "lastModified": 1796972847,
+    "public": true
   },
   "mov-cli": {
     "type": "github",
@@ -174,9 +175,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nh",
-    "rev": "d53d1d990831fe4295958f5c2f97e52e1f2e0c04",
-    "narHash": "sha256-yc8mk/MqA8UVOC+Z2bR0wYY6ddIewYNtizP/WAq7WRA=",
-    "lastModified": 1796824273,
+    "rev": "83dd54a7ca29ee8f3fe3076fe76fd3cb061bdcdf",
+    "narHash": "sha256-nWhle4awlRLpZNuRTjfIQrbaALmeZ+gGRRwyj3sxkvU=",
+    "lastModified": 1796923519,
     "public": true
   },
   "nil": {
@@ -191,9 +192,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
-    "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
-    "lastModified": 1796541329,
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+    "lastModified": 1796840808,
     "public": true
   },
   "rat": {
@@ -220,11 +221,16 @@
     "type": "github",
     "owner": "Mange",
     "repo": "rofi-emoji",
-    "rev": "794fecfbb14a53016208793da527f69fbdff6ad5",
-    "narHash": "sha256-Amaz+83mSPue+pjZq/pJiCxu5QczYvmJk6f96eraaK8=",
-    "lastModified": 1743801595,
-    "tag": "v4.1.0",
-    "version": "4.1.0"
+    "rev": "29b91709abbbca89c1fc8cdd37d71431f9b8fa5c",
+    "narHash": "sha256-PrL/fF+ss1D1RMmJD5ezdxYOew9OlY5jMfa9A1yV1VM=",
+    "lastModified": 1796989075,
+    "archive": {
+      "hash": "sha256-4zrfdockfpRz+yMHwQ6anxMbKE2npFCnlSAEEQto5ug=",
+      "outHash": "sha256-hRgk6rz/emJkyMtOs0tn0vNegJ59IzX0TW2/naWh5NQ="
+    },
+    "public": true,
+    "tag": "v4.2.0",
+    "version": "4.2.0"
   },
   "stash": {
     "type": "github",
