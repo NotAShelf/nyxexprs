@@ -140,9 +140,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "microfetch",
-    "rev": "5fd58c40f62e0cd9ec24cd84dff6db10b1114b21",
-    "narHash": "sha256-5bHUghtctJxTStykvgTgSSMGmkVnz1trkifUkvbG/aI=",
-    "lastModified": 1796972847,
+    "rev": "037cba0636acd9a2c6490db0d6c6266a211c395b",
+    "narHash": "sha256-vw6KozmUFNLN88Wy/oTbKy4op81e4oqUGRW9WesXMlI=",
+    "lastModified": 1797072850,
     "public": true
   },
   "mov-cli": {
@@ -167,9 +167,10 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "ndg",
-    "rev": "783528b1d20325345b8256a243ccc7484e41d1de",
-    "narHash": "sha256-lSMjgucmkgN0EWHIH8cI65N8Ky+LDxwNm2bxYIPXzKE=",
-    "lastModified": 1795888740
+    "rev": "07a72a471d053fc40c8fce98177a1d9dd96a8d00",
+    "narHash": "sha256-hCgTU9vVNj4MRKpNk7DUFotYWZi6jzrROMBLqj6gVU0=",
+    "lastModified": 1797002184,
+    "public": true
   },
   "nh": {
     "type": "github",
