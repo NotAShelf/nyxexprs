@@ -26,7 +26,7 @@ jobs:
       - name: "Install Nix"
         uses: cachix/install-nix-action@a49548c11d9846ad46ecc0115273879b045f001c # v31.10.7
 
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: nyx
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
