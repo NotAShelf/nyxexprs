@@ -82,9 +82,9 @@
     "type": "git",
     "url": "https://codeberg.org/dnkl/foot",
     "ref": "refs/heads/master",
-    "rev": "9666f1ae41d897a7010664d1cd2993d088c32457",
-    "narHash": "sha256-bA/z9WLsjW7d3dLPeRVZPBJBF3XcGPccGk1vULTvIG0=",
-    "lastModified": 1796370621
+    "rev": "2fc4863475117ab72cf790b920976b0bde417d81",
+    "narHash": "sha256-LpSv9J2L0Z9fl+izOdXj9SVf6iYX5BvJ7w2dJv/YIb4=",
+    "lastModified": 1796505873
   },
   "fuzzel": {
     "type": "git",
@@ -253,9 +253,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "watt",
-    "rev": "f1f6faf2545c65f9c7b17012c346ce83d3af5ee8",
-    "narHash": "sha256-7Sw5xgV7EDYgse0ZhibqHAA+wRXVn3Ms2nuTMPBm5zA=",
-    "lastModified": 1796901794,
+    "rev": "5a5b44b414ff152a8dbef3259c109f7fcb5deac4",
+    "narHash": "sha256-vYtAzmlv4cU9s05ygzbndcCK124mPzELnsgWAutRAsU=",
+    "lastModified": 1797195879,
     "public": true
   },
   "wiremix": {
