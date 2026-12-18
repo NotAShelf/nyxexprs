@@ -193,9 +193,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
-    "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
-    "lastModified": 1797333387,
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
     "public": true
   },
   "rat": {
@@ -237,9 +237,10 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "stash",
-    "rev": "ecd13fe4fbcbc278b6ca16715d830cf0a46ba03c",
-    "narHash": "sha256-tIlXgcyxI2gLrLwvpHG+yfA2h3KSRPGlxEG98Nu7Gf4=",
-    "lastModified": 1794325052
+    "rev": "61681adfabf403af301979c967c54bb949a9035d",
+    "narHash": "sha256-l7FmhgF3W0PWcF2/zdol3scLdU92Nq9LFWWFvuc3tU0=",
+    "lastModified": 1797559112,
+    "public": true
   },
   "tailray": {
     "type": "github",
