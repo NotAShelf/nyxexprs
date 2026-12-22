@@ -167,9 +167,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "ndg",
-    "rev": "07a72a471d053fc40c8fce98177a1d9dd96a8d00",
-    "narHash": "sha256-hCgTU9vVNj4MRKpNk7DUFotYWZi6jzrROMBLqj6gVU0=",
-    "lastModified": 1797002184,
+    "rev": "be53f722bc10093d3e2080cb979700591edaed79",
+    "narHash": "sha256-yyD3ETct7TgDx0OOHeHk6NphUrkOUlJLrm86/3RWg4Q=",
+    "lastModified": 1797865565,
     "public": true
   },
   "nh": {
