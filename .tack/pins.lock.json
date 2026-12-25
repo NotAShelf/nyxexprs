@@ -254,9 +254,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "watt",
-    "rev": "50fd38c876f13486442c7239ddd64b7a97ac4e37",
-    "narHash": "sha256-a7ESqcJKnkXfDdtrxqBPxdIOVAbUzEFNaWwiXx9uhMY=",
-    "lastModified": 1797936258,
+    "rev": "96a74891e662055a770298750b15536389a4d362",
+    "narHash": "sha256-1mrhoyWpyP5iFZcOaiz5gf6p5buzVIWFRdvbif2/hc0=",
+    "lastModified": 1798088579,
     "public": true
   },
   "wiremix": {
