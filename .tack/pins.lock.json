@@ -82,17 +82,17 @@
     "type": "git",
     "url": "https://codeberg.org/dnkl/foot",
     "ref": "refs/heads/master",
-    "rev": "48bd13b4146401faef625d9bb19e3c2a70270210",
-    "narHash": "sha256-EFCQeWsY0l3YVMuUHWlDk7gCFTvmxWvdzIHS/zryLA0=",
-    "lastModified": 1797950897
+    "rev": "667054ac3bb829ebd908cf8942e252059116a192",
+    "narHash": "sha256-YrsHlZR5C0h8WL6DgTDFROczsjPlnt8Fg9ujIeM+ZV0=",
+    "lastModified": 1798284207
   },
   "fuzzel": {
     "type": "git",
     "url": "https://codeberg.org/dnkl/fuzzel.git",
     "ref": "refs/heads/master",
-    "rev": "613c38a8ee01632b63d1954e5037ca6a8a3fa82d",
-    "narHash": "sha256-XM1qxADtPb6vWBx5leC7NqsDRIRpKyrM3NbQqmqSZgM=",
-    "lastModified": 1797668234
+    "rev": "13ee0ca7147a55698c0df6f2b0bc41a9952df36a",
+    "narHash": "sha256-Vg06HgRqVd1S0ZuxW42OmB7bsb6jTbhVokoeP+lnYcM=",
+    "lastModified": 1798284057
   },
   "gcolor": {
     "type": "github",
@@ -176,9 +176,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nh",
-    "rev": "83dd54a7ca29ee8f3fe3076fe76fd3cb061bdcdf",
-    "narHash": "sha256-nWhle4awlRLpZNuRTjfIQrbaALmeZ+gGRRwyj3sxkvU=",
-    "lastModified": 1796923519,
+    "rev": "fd7e14d11f49e4ed967bae1c6cf3eb4d37037611",
+    "narHash": "sha256-dRqZB1wlU8QTi/ufgXDXTmIwVRvU6ZZDbBQLtMdudq8=",
+    "lastModified": 1798304422,
     "public": true
   },
   "nil": {
@@ -254,9 +254,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "watt",
-    "rev": "96a74891e662055a770298750b15536389a4d362",
-    "narHash": "sha256-1mrhoyWpyP5iFZcOaiz5gf6p5buzVIWFRdvbif2/hc0=",
-    "lastModified": 1798088579,
+    "rev": "187ef27e92074f2e662e6418af316057e457dd7b",
+    "narHash": "sha256-Q4DV5ECpLQUCQwqmCDQXG3Nla5/9cm31I18TGyppV6Q=",
+    "lastModified": 1798318857,
     "public": true
   },
   "wiremix": {
