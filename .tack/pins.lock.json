@@ -31,16 +31,16 @@
     "type": "github",
     "owner": "ai-robots-txt",
     "repo": "ai.robots.txt",
-    "rev": "ae597b230d08f5e8a2f45a1e24a3c35354052972",
-    "narHash": "sha256-Yp8pIJtXpx48q9NPP4kodLnA+oIH5PeJrN+MycKsHzs=",
-    "lastModified": 1796589531,
+    "rev": "652d9737778fb677a892b7fb7546b245707c9e3a",
+    "narHash": "sha256-5ZjV7P3GDPPKHauFTx3ToNi9hNX7u/EALEgpaxW8hKY=",
+    "lastModified": 1798419297,
     "archive": {
-      "hash": "sha256-+laSUDfRqSxCpub3PU+37Kgq4IZ8o15Y1vJTGzBoP5M=",
-      "outHash": "sha256-9ze7tImKHMS0oW8d9I7pIdABqozVkhJVDXJO5CUZ0fk="
+      "hash": "sha256-swGM2TIi45UWEv3Y1YB+jdFccxzMcI06ziZPAnaQk+o=",
+      "outHash": "sha256-SxXv+1zNDZDpKVVpYMu3sAeG5Fdg3DMOOoRQWyr+hX8="
     },
     "public": true,
-    "tag": "v2.3",
-    "version": "2.3"
+    "tag": "v2.4",
+    "version": "2.4"
   },
   "ani-cli": {
     "type": "github",
@@ -82,17 +82,17 @@
     "type": "git",
     "url": "https://codeberg.org/dnkl/foot",
     "ref": "refs/heads/master",
-    "rev": "667054ac3bb829ebd908cf8942e252059116a192",
-    "narHash": "sha256-YrsHlZR5C0h8WL6DgTDFROczsjPlnt8Fg9ujIeM+ZV0=",
-    "lastModified": 1798284207
+    "rev": "d2fde27a229dc8c3ca65339e9f7543376f57a309",
+    "narHash": "sha256-4ntmNgz6CpGQzTzkdVzbgpgB0UEkZBhQCFtP9Cec6cQ=",
+    "lastModified": 1798445995
   },
   "fuzzel": {
     "type": "git",
     "url": "https://codeberg.org/dnkl/fuzzel.git",
     "ref": "refs/heads/master",
-    "rev": "13ee0ca7147a55698c0df6f2b0bc41a9952df36a",
-    "narHash": "sha256-Vg06HgRqVd1S0ZuxW42OmB7bsb6jTbhVokoeP+lnYcM=",
-    "lastModified": 1798284057
+    "rev": "ed0aeb1f61a8e03ee21d26dc4f528dc6ef855271",
+    "narHash": "sha256-6/cW8s0StgcOeL4EIfvJr4wz54WrP6t9OvnKu1Kr2AA=",
+    "lastModified": 1798402399
   },
   "gcolor": {
     "type": "github",
@@ -237,9 +237,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "stash",
-    "rev": "61681adfabf403af301979c967c54bb949a9035d",
-    "narHash": "sha256-l7FmhgF3W0PWcF2/zdol3scLdU92Nq9LFWWFvuc3tU0=",
-    "lastModified": 1797559112,
+    "rev": "88b4e5982516b7044d03d4b2bff211cd482d2ecb",
+    "narHash": "sha256-k6iRL0GeI2Tjb2e23HmN2mTBA8wx4j/KQmaeUNvh85Q=",
+    "lastModified": 1798401878,
     "public": true
   },
   "tailray": {
