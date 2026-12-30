@@ -167,9 +167,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "ndg",
-    "rev": "be53f722bc10093d3e2080cb979700591edaed79",
-    "narHash": "sha256-yyD3ETct7TgDx0OOHeHk6NphUrkOUlJLrm86/3RWg4Q=",
-    "lastModified": 1797865565,
+    "rev": "d2db7d484155838890efab80c9f597ce5c70ae13",
+    "narHash": "sha256-3NDxwsmPk1XNxeik1T9yWDPpp8HbfbtSpwl7PE/tokc=",
+    "lastModified": 1798573237,
     "public": true
   },
   "nh": {
@@ -193,9 +193,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "08188e72276848880a783b2a36619fe3766f3173",
-    "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
-    "lastModified": 1798271609,
+    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+    "lastModified": 1798465808,
     "public": true
   },
   "rat": {
@@ -254,9 +254,9 @@
     "type": "github",
     "owner": "NotAShelf",
     "repo": "watt",
-    "rev": "187ef27e92074f2e662e6418af316057e457dd7b",
-    "narHash": "sha256-Q4DV5ECpLQUCQwqmCDQXG3Nla5/9cm31I18TGyppV6Q=",
-    "lastModified": 1798318857,
+    "rev": "a00f74f493efa47b2ade2ce5e756803973440c7a",
+    "narHash": "sha256-Q5IdQC76/mfoSNrf3f6N4XpCGFBHsMDWEe70zIlneRs=",
+    "lastModified": 1798541266,
     "public": true
   },
   "wiremix": {
