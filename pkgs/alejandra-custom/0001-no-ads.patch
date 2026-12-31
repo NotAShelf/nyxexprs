@@ -1,16 +1,14 @@
-diff --git i/src/alejandra_cli/src/cli.rs w/src/alejandra_cli/src/cli.rs
-index bab102c..b90bf1d 100644
---- i/src/alejandra_cli/src/cli.rs
-+++ w/src/alejandra_cli/src/cli.rs
-@@ -7,7 +7,6 @@ use futures::future::RemoteHandle;
+--- a/src/alejandra_cli/src/fmt.rs
++++ b/src/alejandra_cli/src/fmt.rs
+@@ -8,7 +8,6 @@
  use futures::stream::FuturesUnordered;
  use futures::task::SpawnExt;
  
 -use crate::ads::random_ad;
+ use crate::args::FormatArgs;
  use crate::verbosity::Verbosity;
  
- /// The Uncompromising Nix Code Formatter.
-@@ -203,11 +202,6 @@ pub fn main() -> std::io::Result<()> {
+@@ -181,11 +180,6 @@
                      (true, false) => "requires formatting",
                  }
              );
@@ -22,7 +20,7 @@ index bab102c..b90bf1d 100644
          }
  
          std::process::exit(if in_place { 0 } else { 2 });
-@@ -218,8 +212,6 @@ pub fn main() -> std::io::Result<()> {
+@@ -196,8 +190,6 @@
          eprintln!(
              "Congratulations! Your code complies with the Alejandra style."
          );
@@ -31,12 +29,10 @@ index bab102c..b90bf1d 100644
      }
  
      std::process::exit(0);
-diff --git i/src/alejandra_cli/src/lib.rs w/src/alejandra_cli/src/lib.rs
-index fd49ce8..258f656 100644
---- i/src/alejandra_cli/src/lib.rs
-+++ w/src/alejandra_cli/src/lib.rs
+--- a/src/alejandra_cli/src/lib.rs
++++ b/src/alejandra_cli/src/lib.rs
 @@ -1,4 +1,3 @@
 -mod ads;
+ mod args;
+ mod check;
  pub mod cli;
- mod find;
- mod verbosity;
