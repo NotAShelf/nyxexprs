@@ -4,97 +4,192 @@ Date: Tue, 25 Nov 2025 17:29:51 +0300
 Subject: [PATCH] Add Nix store path normalization for process monitor
 
 ---
- src/linux/btop_collect.cpp | 62 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 61 insertions(+), 1 deletion(-)
+ src/btop_draw.cpp          | 13 +++++++------
+ src/btop_shared.cpp        | 14 ++++++++------
+ src/btop_shared.hpp        |  3 +++
+ src/linux/btop_collect.cpp | 60 +++++++++++++++++++++++++++++++++++++-----
+ 4 files changed, 71 insertions(+), 19 deletions(-)
 
+diff --git a/src/btop_shared.hpp b/src/btop_shared.hpp
+index 0abd18c..06342ef 100644
+--- a/src/btop_shared.hpp
++++ b/src/btop_shared.hpp
+@@ -383,6 +383,9 @@
+ 		size_t pid{};
+ 		string name{};          // defaults to ""
+ 		string cmd{};           // defaults to ""
++		string display_name{}, display_cmd{};
++		const string& program() const { return display_name.empty() ? name : display_name; }
++		const string& command() const { return display_cmd.empty() ? cmd : display_cmd; }
+ 		string short_cmd{};     // defaults to ""
+ 		size_t threads{};
+ 		int name_offset{};
+diff --git a/src/btop_shared.cpp b/src/btop_shared.cpp
+index 5549016..05e4b64 100644
+--- a/src/btop_shared.cpp
++++ b/src/btop_shared.cpp
+@@ -105,8 +105,8 @@
+ 		if (reverse) {
+ 			switch (v_index(sort_vector, sorting)) {
+ 			case 0: rng::stable_sort(proc_vec, rng::less{}, &proc_info::pid); 		break;
+-			case 1: rng::stable_sort(proc_vec, rng::greater{}, &proc_info::name);		break;
+-			case 2: rng::stable_sort(proc_vec, rng::greater{}, &proc_info::cmd); 		break;
++			case 1: rng::stable_sort(proc_vec, rng::greater{}, &proc_info::program);		break;
++			case 2: rng::stable_sort(proc_vec, rng::greater{}, &proc_info::command); 		break;
+ 			case 3: rng::stable_sort(proc_vec, rng::less{}, &proc_info::threads);	break;
+ 			case 4: rng::stable_sort(proc_vec, rng::greater{}, &proc_info::user); 		break;
+ 			case 5: rng::stable_sort(proc_vec, rng::less{}, &proc_info::mem); 		break;
+@@ -117,8 +117,8 @@
+ 		else {
+ 			switch (v_index(sort_vector, sorting)) {
+ 			case 0: rng::stable_sort(proc_vec, rng::greater{}, &proc_info::pid); 		break;
+-			case 1: rng::stable_sort(proc_vec, rng::less{}, &proc_info::name);		break;
+-			case 2: rng::stable_sort(proc_vec, rng::less{}, &proc_info::cmd); 		break;
++			case 1: rng::stable_sort(proc_vec, rng::less{}, &proc_info::program);		break;
++			case 2: rng::stable_sort(proc_vec, rng::less{}, &proc_info::command); 		break;
+ 			case 3: rng::stable_sort(proc_vec, rng::greater{}, &proc_info::threads);	break;
+ 			case 4: rng::stable_sort(proc_vec, rng::less{}, &proc_info::user);		break;
+ 			case 5: rng::stable_sort(proc_vec, rng::greater{}, &proc_info::mem); 		break;
+@@ -183,14 +183,16 @@
+ 			try {
+ 				std::regex regex { filter.substr(1), std::regex::extended };
+ 				return std::regex_search(std::to_string(proc.pid), regex) || std::regex_search(proc.name, regex) ||
+-							 std::regex_match(proc.cmd, regex) || std::regex_search(proc.user, regex);
++							 std::regex_match(proc.cmd, regex) || std::regex_search(proc.program(), regex) ||
++							 std::regex_match(proc.command(), regex) || std::regex_search(proc.user, regex);
+ 			} catch (std::regex_error& /* unused */) {
+ 				return false;
+ 			}
+ 		}
+ 
+ 		return std::to_string(proc.pid).contains(filter) || s_contains_ic(proc.name, filter) ||
+-					 s_contains_ic(proc.cmd, filter) || s_contains_ic(proc.user, filter);
++					 s_contains_ic(proc.cmd, filter) || s_contains_ic(proc.program(), filter) ||
++					 s_contains_ic(proc.command(), filter) || s_contains_ic(proc.user, filter);
+ 	}
+ 
+ 	void _tree_gen(proc_info& cur_proc, vector<proc_info>& in_procs, vector<tree_proc>& out_procs,
+diff --git a/src/btop_draw.cpp b/src/btop_draw.cpp
+index 1c3b1bc..c047f73 100644
+--- a/src/btop_draw.cpp
++++ b/src/btop_draw.cpp
+@@ -2105,7 +2105,8 @@
+ 				}
+ 			}
+ 
+-			const auto san_cmd = replace_ascii_control(p.cmd);
++			const auto san_name = replace_ascii_control(p.program());
++			const auto san_cmd = replace_ascii_control(p.command());
+ 
+ 			if (not p_wide_cmd.contains(p.pid)) p_wide_cmd[p.pid] = ulen(san_cmd) != ulen(san_cmd, true);
+ 
+@@ -2113,7 +2114,7 @@
+ 			if (not proc_tree) {
+ 				out += Mv::to(y+2+lc, x+1)
+ 					+ g_color + rjust(to_string(p.pid), 8) + ' '
+-					+ c_color + ljust(p.name, prog_size, true) + ' ' + end
++					+ c_color + ljust(san_name, prog_size, true) + ' ' + end
+ 					+ (cmd_size > 0 ? g_color + ljust(san_cmd, cmd_size, true, p_wide_cmd[p.pid]) + Mv::to(y+2+lc, x+11+prog_size+cmd_size) + ' ' : "");
+ 			}
+ 			//? Tree view line
+@@ -2123,12 +2124,12 @@
+ 				out += Mv::to(y+2+lc, x+1) + g_color + uresize(prefix_pid, width_left) + ' ';
+ 				width_left -= ulen(prefix_pid);
+ 				if (width_left > 0) {
+-					out += c_color + uresize(p.name, width_left - 1) + end + ' ';
+-					width_left -= (ulen(p.name) + 1);
++					out += c_color + uresize(san_name, width_left - 1) + end + ' ';
++					width_left -= (ulen(san_name) + 1);
+ 				}
+ 				if (width_left > 7) {
+-					const string_view cmd = width_left > 40 ? rtrim(san_cmd) : p.short_cmd;
+-					if (not cmd.empty() and cmd != p.name) {
++					const auto cmd = width_left > 40 ? string{rtrim(san_cmd)} : replace_ascii_control(p.short_cmd);
++					if (not cmd.empty() and cmd != san_name) {
+ 						out += g_color + '(' + uresize(string{cmd}, width_left - 3, p_wide_cmd[p.pid]) + ") ";
+ 						width_left -= (ulen(string{cmd}, true) + 3);
+ 					}
 diff --git a/src/linux/btop_collect.cpp b/src/linux/btop_collect.cpp
-index eebaa50..b895320 100644
+index fe4c8ba..be9801e 100644
 --- a/src/linux/btop_collect.cpp
 +++ b/src/linux/btop_collect.cpp
-@@ -94,6 +94,54 @@ long long get_monotonicTimeUSec()
- 	return time.tv_sec * 1000000 + time.tv_nsec / 1000;
- }
+@@ -3202,6 +3202,37 @@
+ 		}
+ 	}
  
-+//? Nix store path normalization
-+string normalize_nix_path(const string& path) {
-+	// Check if path starts with /nix/store/
-+	if (path.rfind("/nix/store/", 0) != 0) {
-+		return path;
-+	}
-+	
-+	// Find the end of the hash (31 characters after /nix/store/)
-+	const size_t hash_start = 12; // length of "/nix/store/"
-+	if (path.length() <= hash_start + 31) {
-+		return path;
-+	}
-+	
-+	// Look for the end of the hash (first dash after 31 chars)
-+	size_t hash_end = path.find('-', hash_start);
-+	if (hash_end == string::npos || hash_end != hash_start + 31) {
-+		return path;
-+	}
-+	
-+	// Extract the name part after the hash
-+	string name_part = path.substr(hash_end + 1);
-+	
-+	// Check if the binary is in /libexec or /bin
-+	size_t bin_pos = name_part.find("/bin/");
-+	size_t libexec_pos = name_part.find("/libexec/");
-+	if (bin_pos != string::npos || libexec_pos != string::npos) {
-+		// Strip the directory and return just the binary name
-+		size_t slash_pos = (bin_pos != string::npos) ? bin_pos + 1 : libexec_pos + 1;
-+		size_t next_slash = name_part.find('/', slash_pos);
-+		if (next_slash != string::npos) {
-+			return name_part.substr(next_slash + 1);
++	// Linux comm is limited to 15 bytes, sometimes cutting through the wrapper suffix.
++	static std::string_view unwrap(std::string_view name, bool comm = false) {
++		const auto dash = name.rfind('-');
++		if (name.starts_with('.') and dash > 1 and dash != name.npos) {
++			const auto suffix = name.substr(dash);
++			if (suffix == "-wrapped" or (comm and name.size() == 15 and suffix.size() >= 3
++					and std::string_view{"-wrapped"}.starts_with(suffix)))
++				return name.substr(1, dash - 1);
 +		}
++		return name;
 +	}
-+	
-+	// Handle wrapped programs: .program-wrapped -> program-wrapped
-+	if (name_part.rfind(".", 0) == 0 && name_part.find("-wrapped") != string::npos) {
-+		return name_part.substr(1); // Remove the leading dot
-+	}
-+	
-+	// Handle wrapped programs in directories: name/.program-wrapped -> program-wrapped
-+	size_t wrapped_pos = name_part.find("/.");
-+	if (wrapped_pos != string::npos && name_part.find("-wrapped", wrapped_pos) != string::npos) {
-+		return name_part.substr(wrapped_pos + 2); // Remove "/."
-+	}
-+	
-+	return name_part;
-+}
 +
- }
++	static std::string_view nix_arg(std::string_view arg) {
++		constexpr std::string_view store = "/nix/store/";
++		if (not arg.starts_with(store)) return arg;
++		auto item = arg.substr(store.size());
++		if (item.size() <= 33 or item[32] != '-' or
++			item.substr(0, 32).find_first_not_of("0123456789abcdfghijklmnpqrsvwxyz") != item.npos) return arg;
++		item.remove_prefix(33);
++		for (const auto dir : {"/bin/", "/sbin/", "/libexec/", "/lib/"}) {
++			if (item.contains(dir) and not item.ends_with('/'))
++				return unwrap(item.substr(item.rfind('/') + 1));
++		}
++		return unwrap(item);
++	}
++
++	static bool is_interpreter(std::string_view exe) {
++		if (exe.starts_with("python") and exe.find_first_not_of("0123456789.", 6) == exe.npos) return true;
++		return exe == "bash" or exe == "sh" or exe == "node" or exe == "perl" or exe == "ruby" or exe == "gjs";
++	}
++
+ 	//* Collects and sorts process information from /proc
+ 	auto collect(bool no_update) -> vector<proc_info>& {
+ 		if (Runner::stopping) return current_procs;
+@@ -3335,16 +3366,31 @@
  
- namespace Cpu {
-@@ -3012,6 +3060,8 @@ namespace Proc {
+ 					pread.open(d.path() / "cmdline");
  					if (not pread.good()) continue;
- 					getline(pread, new_proc.name);
- 					pread.close();
-+					//? Apply Nix store path normalization
-+					new_proc.name = normalize_nix_path(new_proc.name);
- 					//? Check for whitespace characters in name and set offset to get correct fields from stat file
- 					new_proc.name_offset = rng::count(new_proc.name, ' ');
- 
-@@ -3026,7 +3076,17 @@ namespace Proc {
+-					long_string.clear();
+-					while(getline(pread, long_string, '\0')) {
+-						new_proc.cmd += long_string + ' ';
+-						if (new_proc.cmd.size() > 1000) {
+-							new_proc.cmd.resize(1000);
+-							break;
++					const auto name = unwrap(new_proc.name, true);
++					if (name != new_proc.name) new_proc.display_name = name;
++					size_t index = 0;
++					while (getline(pread, long_string, '\0')) {
++						if (index > 0) {
++							new_proc.cmd += ' ';
++							new_proc.display_cmd += ' ';
  						}
++						if (long_string.size() > 1000 - new_proc.cmd.size()) long_string.resize(1000 - new_proc.cmd.size());
++						const auto arg = nix_arg(long_string);
++						new_proc.cmd += long_string;
++						new_proc.display_cmd += arg;
++						if (index == 0) {
++							const auto exe = arg.substr(arg.rfind('/') + 1);
++							new_proc.short_cmd = exe;
++							// Recover long wrapped names when comm ends before the suffix.
++							if (name.size() == 15 and name.starts_with('.') and exe.starts_with(name.substr(1)))
++								new_proc.display_name = exe;
++						} else if (index == 1 and arg != long_string and is_interpreter(new_proc.short_cmd)) {
++							new_proc.display_name = arg.substr(arg.rfind('/') + 1);
++						}
++						++index;
++						if (new_proc.cmd.size() == 1000) break;
  					}
  					pread.close();
 -					if (not new_proc.cmd.empty()) new_proc.cmd.pop_back();
-+					if (not new_proc.cmd.empty()) {
-+						new_proc.cmd.pop_back();
-+						//? Apply Nix store path normalization to first argument (program path)
-+						size_t space_pos = new_proc.cmd.find(' ');
-+						if (space_pos != string::npos) {
-+							string first_arg = new_proc.cmd.substr(0, space_pos);
-+							new_proc.cmd = normalize_nix_path(first_arg) + new_proc.cmd.substr(space_pos);
-+						} else {
-+							new_proc.cmd = normalize_nix_path(new_proc.cmd);
-+						}
-+					}
  
  					pread.open(d.path() / "status");
  					if (not pread.good()) continue;
 -- 
 2.51.0
-
 
