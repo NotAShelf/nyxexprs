@@ -82,17 +82,17 @@
     "type": "git",
     "url": "https://codeberg.org/dnkl/foot",
     "ref": "refs/heads/master",
-    "rev": "d2fde27a229dc8c3ca65339e9f7543376f57a309",
-    "narHash": "sha256-4ntmNgz6CpGQzTzkdVzbgpgB0UEkZBhQCFtP9Cec6cQ=",
-    "lastModified": 1798445995
+    "rev": "0f973718fbcbf1710cb371207c576d0b50c56f7b",
+    "narHash": "sha256-a2tTao39RossKfzJI1R9o6LhPyOE2uRjRecdLOSjC6s=",
+    "lastModified": 1798618067
   },
   "fuzzel": {
     "type": "git",
     "url": "https://codeberg.org/dnkl/fuzzel.git",
     "ref": "refs/heads/master",
-    "rev": "ed0aeb1f61a8e03ee21d26dc4f528dc6ef855271",
-    "narHash": "sha256-6/cW8s0StgcOeL4EIfvJr4wz54WrP6t9OvnKu1Kr2AA=",
-    "lastModified": 1798402399
+    "rev": "7ab24f3f77ebe948c737f10198e1386cb56f4e2b",
+    "narHash": "sha256-iG3WdeGZ1Tj97IBpeQggRHis1BEKWNiEsJp8qKfPKLI=",
+    "lastModified": 1798742981
   },
   "gcolor": {
     "type": "github",
@@ -193,9 +193,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
-    "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
-    "lastModified": 1798465808,
+    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+    "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+    "lastModified": 1798585937,
     "public": true
   },
   "rat": {
